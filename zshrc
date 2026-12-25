@@ -49,10 +49,15 @@ export EDITOR='vim'
 # export TERM=xterm-256color
 # export PATH=$PATH:/usr/local/go/bin
 
-neofetch
+# Neovim release builds and other user-local binaries
+export PATH="$HOME/.local/bin:$PATH"
+
 source $ZSH/oh-my-zsh.sh
 
 # Alias and Functions
 # Recommended directory $ZSH_CUSTOM/
 source $HOME/.zsh_functions.sh
 source $HOME/.aliases.sh
+
+# Machine-specific settings, not tracked in this repo
+[[ -f $HOME/.zshrc.local ]] && source $HOME/.zshrc.local

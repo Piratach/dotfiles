@@ -1,5 +1,14 @@
 # [Dotfiles](https://github.com/Piratach/dotfiles)
 
+## Installation
+```sh
+./install.sh              # zsh, neovim and tmux
+./install.sh nvim tmux    # only some of them
+```
+Works on macOS (Homebrew) and on Linux with apt, dnf, pacman, zypper or apk.
+Existing configs are moved to `~/.dotfiles-backup/` before being replaced.
+Put machine-specific shell settings in `~/.zshrc.local`.
+
 ## Contents  
 1. vimrc (vimtex is incomplete)
 2. gitignore 
