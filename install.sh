@@ -14,6 +14,7 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 NVIM_MIN_MINOR=11 # mason-lspconfig needs neovim 0.11+
 APT_UPDATED=0
+ORIGINAL_PATH="$PATH"
 
 info() { printf '==> %s\n' "$*"; }
 warn() { printf 'warning: %s\n' "$*" >&2; }
@@ -194,6 +195,17 @@ setup_nvim() {
     nvim --headless "+Lazy! restore" +qa
     cp "$DOTFILES/nvim/lazy-lock.json" "$config/lazy-lock.json"
 
+    info "Building treesitter parsers (needs the tree-sitter CLI)"
+    if ! have tree-sitter; then
+        if [ "$PM" = brew ]; then
+            brew install tree-sitter-cli
+        else
+            npm install -g --prefix "$HOME/.local" tree-sitter-cli
+        fi
+        hash -r
+    fi
+    nvim --headless "+lua require('nvim-treesitter').install({ 'markdown', 'markdown_inline', 'lua', 'vim', 'vimdoc', 'python', 'c', 'cpp', 'bash' }):wait(600000)" +qa
+
     info "Installing language servers"
     nvim --headless "+MasonInstall pyright" +qa
     echo
@@ -237,6 +249,14 @@ main() {
     done
 
     info "Done. Open a new terminal to pick up the changes."
+
+    # An older system neovim would win if ~/.local/bin is not on PATH
+    if [ -x "$HOME/.local/bin/nvim" ]; then
+        case ":$ORIGINAL_PATH:" in
+            *":$HOME/.local/bin:"*) ;;
+            *) warn "Your current shell may run an older nvim. Start zsh, or add ~/.local/bin to the front of PATH." ;;
+        esac
+    fi
 }
 
 main "$@"
