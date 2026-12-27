@@ -164,6 +164,8 @@ setup_nvim() {
     ensure curl
     ensure unzip # used by mason
     ensure rg ripgrep
+    # pyright, which init.lua enables, is installed through npm
+    if [ "$PM" = brew ]; then ensure npm node; else ensure npm; fi
     # Pick up a release build installed by a previous run
     PATH="$HOME/.local/bin:$PATH"
 
@@ -191,6 +193,9 @@ setup_nvim() {
     cp "$DOTFILES/nvim/lazy-lock.json" "$config/lazy-lock.json"
     nvim --headless "+Lazy! restore" +qa
     cp "$DOTFILES/nvim/lazy-lock.json" "$config/lazy-lock.json"
+
+    info "Installing language servers"
+    nvim --headless "+MasonInstall pyright" +qa
     echo
 }
 

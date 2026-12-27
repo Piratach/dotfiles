@@ -132,7 +132,6 @@ require'lspconfig'.clangd.setup {
 }
 require("mason").setup()
 require("mason-lspconfig").setup()
-require("lspconfig").pyright.setup{}
 
 -- format on save
 vim.cmd [[autocmd BufWritePre <buffer> lua vim.lsp.buf.format()]]
